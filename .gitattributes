@@ -1,0 +1,9 @@
+# Signed driver packages: the .cat catalog holds a hash of every file in the
+# package (including the .inf), so git must never rewrite these files. Line-ending
+# conversion (e.g. core.autocrlf=true on Windows CI runners) changes the .inf bytes,
+# breaks the catalog signature, and makes DPInst silently refuse to install the driver.
+*.inf -text
+*.cat binary
+*.sys binary
+*.dll binary
+*.exe binary
