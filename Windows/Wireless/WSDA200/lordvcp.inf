@@ -5,9 +5,10 @@
 ;    LORDVCP.INF
 ;
 ;    Copyright 2016, Silicon Laboratories Inc.
+;    Modified for MicroStrain by HBK products
 ;
 ;Abstract:
-;    Installation INF for Silicon Labs CP210x device
+;    Installation INF for the MicroStrain by HBK WSDA-200 (Silicon Labs CP210x device)
 ;
 ;--*/
 
@@ -16,8 +17,9 @@ Signature="$WINDOWS NT$"
 Class=Ports
 ClassGuid={4D36E978-E325-11CE-BFC1-08002BE10318}
 Provider=%Provider%
-DriverVer=04/03/2017,6.7.4.261
+DriverVer=10/14/2026,6.7.4.262
 CatalogFile=lordvcp.cat
+PnpLockdown=1
 
 
 ; ================= Device section =====================
@@ -83,23 +85,7 @@ silabser.sys = 1
 [DestinationDirs]
 Silabser.Files.Ext = 12
 
-;-------------- WDF Coinstaller installation
-
-[DestinationDirs]
-CoInstaller_CopyFiles = 11
-
-[silabser.Dev.NT.CoInstallers]
-AddReg=CoInstaller_AddReg
-CopyFiles=CoInstaller_CopyFiles
-
-[CoInstaller_CopyFiles]
-WdfCoinstaller01009.dll
-
-[SourceDisksFiles]
-WdfCoinstaller01009.dll=1
-
-[CoInstaller_AddReg]
-HKR,,CoInstallers32,0x00010000, "WdfCoinstaller01009.dll,WdfCoInstaller"
+;-------------- WDF (the framework silabser.sys is built on; included with Windows 10 and later)
 
 [silabser.Dev.NT.Wdf]
 KmdfService = silabser, silabser_wdfsect
@@ -109,9 +95,9 @@ KmdfLibraryVersion = 1.09
 ;---------------------------------------------------------------;
 
 [Strings]
-Provider="Lord Corporation"
-Disk_Description="Lord Corporation CP210x USB to UART Bridge Installation Disk"
-USB\VID_199B&PID_BA30.DeviceDesc="Lord Sensing Virtual COM Port"
-silabser.SvcDesc="Lord Corporation CP210x USB to UART Bridge Driver"
+Provider="MicroStrain by HBK"
+Disk_Description="MicroStrain by HBK CP210x USB to UART Bridge Installation Disk"
+USB\VID_199B&PID_BA30.DeviceDesc="MicroStrain by HBK Virtual COM Port"
+silabser.SvcDesc="MicroStrain by HBK CP210x USB to UART Bridge Driver"
 PortsClassName = "Ports (COM & LPT)"
 

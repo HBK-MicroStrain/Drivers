@@ -12,7 +12,8 @@ Class               = Net
 ClassGUID           = {4d36e972-e325-11ce-bfc1-08002be10318}
 Provider            = %Provider%
 CatalogFile         = wsda-pro-usb-ethernet.cat
-DriverVer           = 11/10/2017,1.0
+PnpLockdown         = 1
+DriverVer           = 10/14/2026,1.1.0.0
 
 [Manufacturer]
 %Provider%          = LinuxDevices,NTx86,NTamd64,NTia64
@@ -62,6 +63,6 @@ HKR, NDI\params\VistaProperty, optional,   0, "1"
 ; We do not support XP SP1-, 2003 SP1-, ME, 9x.
 
 [Strings]
-Provider              = "Lord Corporation"
-LinuxDevice           = "LORD Sensing WSDA-Pro USB-Ethernet"
+Provider              = "MicroStrain by HBK"
+LinuxDevice           = "MicroStrain by HBK WSDA-Pro USB-Ethernet"
 Vista_Property        = "Optional Vista Property"
